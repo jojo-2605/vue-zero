@@ -1,56 +1,51 @@
 <script setup>
+import { ref, computed } from "vue";
 import addTeamForm from "@/components/newAddTeamForm.vue"
 import TeamItem from "@/components/TheTeamitem.vue"
-import { ref } from "vue";
-  const team = ref([
-    {
-      pseudo: "Henri",
-      function: "formateur",
-      ddn: "1969-04-25",
-      actif: true 
-    },
-    {
-      pseudo: "Henri",
-      function: "formateur",
-      ddn: "1969-04-25",
-      actif: true 
-    },
-    {
-      pseudo: "Marcel",
-      function: "formateur",
-      ddn: "2000-06-25",
-      actif: true 
-    },
-    {
-      pseudo: "Sophie",
-      function: "Directrice",
-      ddn: "1978-08-25",
-      actif: false 
-    },
-    {
-      pseudo: "Valérie",
-      function: "directrice",
-      ddn: "1966-07-09",
-      actif: false
-    }
-  ])
+import { useTeamStore } from "@/stores/teams"
 
+const teamStore = useTeamStore()
+
+const team = ref(teamStore.allTeam)
+
+
+const filtre = ref('')
+
+const teamFiltred = computed(() => {
+  const recherche = filtre.value.toLowerCase()
+
+  if (recherche.length <= 3) {
+    return team.value
+  }
+
+  return team.value.filter((item) => {
+    return (
+      item.pseudo.toLowerCase().includes(recherche) ||
+      item.function.toLowerCase().includes(recherche)
+    )
+  })
+})
   
 
   const addTeam = (payload) => {
-    team.value.push(payload)
+    teamFilter.value.push(payload)
   }
 
   const toggleActive = (payload) => {
-    team.value[payload.index].actif = !team.value[payload.index].actif
+    teamStore.toggleActif(payload.index)
   }
+
+  const deleteTeam = (paylaod) => {
+    teamStore.delTeams(paylaod.index)
+  }  
 </script>
 
 <template>
  <h1>About</h1>
+ <input type="search" v-model="filtre">
  <ul class="team">
-  <li class="team-item" v-for="(item, key) in team" :key="key">
-    <TeamItem :item="item" :index="key" @toggle="toggleActive"></TeamItem>
+  <li class="team-item" v-for="(item, key) in teamFiltred" :key="key">
+    <TeamItem :item="item" :index="key" @toggle="toggleActive" @delete="deleteTeam"></TeamItem>
   </li>
  </ul>
 <addTeamForm @addTeam="addTeam"></addTeamForm>
