@@ -2,8 +2,7 @@
 import btnDeleteTeam from "@/components/btnDeleteTeam.vue";
 import { ref, computed } from 'vue';
   const props = defineProps(['index', 'item'])
-  const emits = defineEmits(['toggle'])
-  const emits2 = defineEmits(['emits'])
+  const emits = defineEmits(['toggle', 'delete'])
 
   const texte = computed(() => {
     return props.item.actif ? ref('Désactiver') : ref('activer')
@@ -14,7 +13,7 @@ import { ref, computed } from 'vue';
   } 
 
   const delEvent = () => {
-    
+    emits('delete',  {index: props.index})
   }
     
 </script>

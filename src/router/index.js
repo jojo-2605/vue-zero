@@ -1,5 +1,6 @@
 import HomePage from '@/views/HomePage.vue'
 import AboutPage from '@/views/AboutPage.vue'
+import FavoritesPage from '@/views/FavoritesPage.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -14,6 +15,11 @@ const router = createRouter({
       name: "about",
       path:'/about',
       component: AboutPage,
+    },
+    {
+      name: "favorites",
+      path:'/favorites',
+      component: FavoritesPage,
     },
   ],
 })
