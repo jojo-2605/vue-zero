@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-import NewsItem from "@/components/TheNewsStore.vue"
+import NewsItem from "@/components/theNews.vue"
 import { useNewsStore } from "@/stores/news"
 const newsStore = useNewsStore()
 

@@ -39,6 +39,9 @@ export const useNewsStore = defineStore('news', {
    allNews: (state) => {
       return state.news
     },
+    idNews: (state) => {
+      return (index) => state.news[index]
+    }
   },
   actions: {
     addComment(data, index) {

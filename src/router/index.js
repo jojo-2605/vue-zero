@@ -2,6 +2,7 @@ import HomePage from '@/views/HomePage.vue'
 import AboutPage from '@/views/AboutPage.vue'
 import NewsPage from '@/views/NewsPage.vue'
 import TodoPage from '@/views/TodoPage.vue'
+import TheNewsPage from '@/views/TheNewsPage.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -27,6 +28,11 @@ const router = createRouter({
       path:'/todo',
       component: TodoPage,
     },
+    {
+      name: "one-news",
+      path: "/news/:id",
+      component: TheNewsPage
+    }
   ],
 })
 

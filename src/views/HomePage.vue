@@ -1,6 +1,6 @@
 <script setup>
 import Counter from '@/components/TheCounter.vue'
-import TheNews from '@/components/theNews.vue'
+import TheNews from '@/components/theNewsHome.vue'
 </script>
 
 <template>
